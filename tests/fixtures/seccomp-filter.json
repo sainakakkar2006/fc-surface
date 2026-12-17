@@ -1,0 +1,11 @@
+{
+  "vmm": {"default_action": "trap", "filter_action": "allow", "filter": [
+    {"syscall": "epoll_pwait"}, {"syscall": "read"}, {"syscall": "lseek"}, {"syscall": "exit_group"},
+    {"syscall": "ioctl", "args": [{"index": 1, "type": "dword", "op": "eq", "val": 1}]},
+    {"syscall": "ioctl", "args": [{"index": 1, "type": "dword", "op": "eq", "val": 2}]}
+  ]},
+  "api": {"default_action": "trap", "filter_action": "allow", "filter": [{"syscall": "read"}]},
+  "vcpu": {"default_action": "trap", "filter_action": "allow", "filter": [
+    {"syscall": "ioctl"}, {"syscall": "write"}, {"syscall": "exit"}
+  ]}
+}
