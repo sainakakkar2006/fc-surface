@@ -1,0 +1,31 @@
+100   17:00:00.000001 execve("/opt/fc/jailer", ["/opt/fc/jailer", "--id", "t", "--exec-file", "/opt/fc/firecracker"], 0xffff /* 15 vars */) = 0
+100   17:00:00.000002 mknodat(AT_FDCWD</>, "/dev/kvm", S_IFCHR|0600, makedev(0xa, 0xe8)) = 0
+100   17:00:00.000003 pivot_root(".", "old_root") = 0
+100   17:00:00.000004 clone(child_stack=NULL, flags=CLONE_NEWPID|SIGCHLD) = 101
+101   17:00:00.000005 execve("/firecracker", ["/firecracker", "--config-file", "vm.json", "--no-api"], 0xffff /* 2 vars */) = 0
+101   17:00:00.000006 openat(AT_FDCWD</>, "/dev/kvm", O_RDWR|O_LARGEFILE|O_CLOEXEC) = 10</dev/kvm<char 10:232>>
+101   17:00:00.000007 ioctl(10</dev/kvm<char 10:232>>, KVM_GET_API_VERSION, 0) = 12
+101   17:00:00.000008 ioctl(10</dev/kvm<char 10:232>>, KVM_CREATE_VM, 0) = 11<anon_inode:kvm-vm>
+101   17:00:00.000009 ioctl(11<anon_inode:kvm-vm>, KVM_CREATE_VCPU, 0) = 14<anon_inode:kvm-vcpu:0>
+101   17:00:00.000010 ioctl(11<anon_inode:kvm-vm>, KVM_CREATE_DEVICE, 0xffffd0) = 0
+101   17:00:00.000011 ioctl(15<anon_inode:kvm-arm-vgic-v3>, KVM_SET_DEVICE_ATTR, 0xffffd8) = 0
+101   17:00:00.000012 clone3({flags=CLONE_VM|CLONE_FS, exit_signal=0}, 88) = 102
+102   17:00:00.000013 prctl(PR_SET_NAME, "fc_vcpu 0") = 0
+102   17:00:00.000014 seccomp(SECCOMP_SET_MODE_FILTER, 0, {len=104, filter=0xe0a9} <unfinished ...>
+101   17:00:00.000015 seccomp(SECCOMP_SET_MODE_FILTER, 0, {len=191, filter=0xe0b0}) = 0
+102   17:00:00.000016 <... seccomp resumed>) = 0
+102   17:00:00.000017 ioctl(14<anon_inode:kvm-vcpu:0>, KVM_RUN, 0) = 0
+102   17:00:00.000018 write(1</tmp/out/microvm-console.log>, "F", 1) = 1
+102   17:00:00.000019 write(1</tmp/out/microvm-console.log>, "CS_", 3) = 3
+102   17:00:00.000020 write(1</tmp/out/microvm-console.log>, "START\r\n", 7) = 7
+102   17:00:00.000021 ioctl(14<anon_inode:kvm-vcpu:0>, KVM_RUN, 0) = 0
+101   17:00:00.000022 epoll_pwait(5<anon_inode:[eventpoll]>,  <unfinished ...>
+101   17:00:00.000023 <... epoll_pwait resumed>[{events=EPOLLIN, data={u32=7, u64=7}}], 32, -1, NULL, 8) = 1
+101   17:00:00.000024 read(7<anon_inode:[eventfd]>, "\x01\x00\x00\x00\x00\x00\x00\x00", 8) = 8
+101   17:00:00.000025 lseek(12</rootfs.ext4>, 4096, SEEK_SET) = 4096
+102   17:00:00.000026 write(1</tmp/out/microvm-console.log>, "FCS_END\r\n", 9) = 9
+102   17:00:00.000027 ioctl(14<anon_inode:kvm-vcpu:0>, KVM_RUN, 0) = 0
+102   17:00:00.000028 exit(0)                 = ?
+102   17:00:00.000029 +++ exited with 0 +++
+101   17:00:00.000030 exit_group(0)           = ?
+101   17:00:00.000031 +++ exited with 0 +++

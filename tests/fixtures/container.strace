@@ -1,0 +1,16 @@
+200   17:00:01.000001 newfstatat(AT_FDCWD</>, "/tmp/go", 0xffffe0, 0) = -1 ENOENT (No such file or directory)
+200   17:00:01.000002 execve("/bin/sh", ["/bin/sh", "/fcs/workload.sh"], 0xffff /* 4 vars */) = 0
+200   17:00:01.000003 read(10</fcs/workload.sh>, "echo FCS_START\necho FCS_END\n", 8192) = 28
+200   17:00:01.000004 write(1<pipe:[17314]>, "FCS_START\n", 10) = 10
+200   17:00:01.000005 mkdirat(AT_FDCWD</>, "/tmp/fcs", 0777) = 0
+200   17:00:01.000006 openat(AT_FDCWD</>, "/tmp/fcs/f0", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3</tmp/fcs/f0>
+200   17:00:01.000007 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|SIGCHLD, child_tidptr=0xffff) = 201
+201   17:00:01.000008 execve("/usr/bin/sha256sum", ["sha256sum"], 0xffff /* 4 vars */) = 0
+201   17:00:01.000009 ioctl(0<pipe:[17400]>, TCGETS, 0xffffe0) = -1 ENOTTY (Inappropriate ioctl for device)
+201   17:00:01.000010 exit_group(0)           = ?
+201   17:00:01.000011 +++ exited with 0 +++
+200   17:00:01.000012 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=201, si_status=0} ---
+200   17:00:01.000013 wait4(-1, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 201
+200   17:00:01.000014 write(1<pipe:[17314]>, "FCS_END\n", 8) = 8
+200   17:00:01.000015 exit_group(0)           = ?
+200   17:00:01.000016 +++ exited with 0 +++
