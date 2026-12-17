@@ -1,0 +1,32 @@
+# Lima VM for fc-surface: Ubuntu 24.04 with nested virtualization, so /dev/kvm
+# exists inside the VM and Firecracker can run unmodified.
+# Needs Apple M3 or later and macOS 15 or later.
+minimumLimaVersion: 2.0.0
+
+base:
+- template:_images/ubuntu-24.04
+
+vmType: vz
+nestedVirtualization: true
+cpus: 4
+memory: 6GiB
+disk: 30GiB
+
+# Only this project folder is shared with the VM, not the whole home folder.
+mounts:
+- location: "~/fc-surface"
+  writable: true
+
+# No containerd or nerdctl from Lima. The VM uses Ubuntu's docker.io instead.
+containerd:
+  system: false
+  user: false
+
+provision:
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eux
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y strace docker.io squashfs-tools e2fsprogs jq python3 curl

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Large downloads and raw traces stay out of git.
+vm/
+results/raw/
+uv.lock
